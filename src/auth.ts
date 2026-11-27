@@ -2,14 +2,16 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { getDatabase } from "./db.js";
+import { betterAuthBaseURL, clientOrigin } from "./config.js";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
 export const auth = betterAuth({
+  baseURL: betterAuthBaseURL,
   database: mongodbAdapter(getDatabase()),
   emailAndPassword: { enabled: true, minPasswordLength: 8, maxPasswordLength: 128 },
-  trustedOrigins: [process.env.CLIENT_URL ?? "http://localhost:3000"],
+  trustedOrigins: [clientOrigin],
   socialProviders: googleClientId && googleClientSecret
     ? { google: { clientId: googleClientId, clientSecret: googleClientSecret } }
     : {},

@@ -10,6 +10,7 @@ import { MongoServerError } from "mongodb";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import { z } from "zod";
 import { auth } from "./auth.js";
+import { clientOrigin } from "./config.js";
 import { connectDatabase } from "./db.js";
 import { BookingModel, NewsletterModel, ReviewModel, StudioModel } from "./models.js";
 import { bookingDurationSchema, bookingInputSchema, bookingStatusUpdateSchema, newsletterSchema, profileUpdateSchema, reviewInputSchema, studioInputSchema, studioUpdateSchema } from "./validation.js";
@@ -45,7 +46,7 @@ const imageUpload = multer({
 const bookingLockDurationMs = 120_000;
 
 app.use(cors({
-  origin: process.env.CLIENT_URL ?? "http://localhost:3000",
+  origin: clientOrigin,
   credentials: true,
 }));
 app.all(/^\/api\/auth\/.*/, toNodeHandler(auth));
